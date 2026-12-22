@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascensum | Pitágora, la matemática de construir tu futuro</title>
+    <meta name="description" content="Pitágora: matemática, estrategia y tecnología blockchain. Conoce el protocolo, la matriz 2 x 12, el interés compuesto y el fondo de respaldo." />
+    <link rel="icon" type="image/png" href="imagenes/pets_universe.png">
+
+    <style>
+        /* ======= RESET / SEGURIDAD LAYOUT ======= */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            /* evita desplazamiento lateral */
+            -webkit-text-size-adjust: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        img,
+        iframe,
+        embed,
+        object,
+        video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===================== ENCABEZADO ===================== */
+        .top-bar {
+            position: relative;
+            height: 40px;
+        }
+
+        .green-bar {
+            background-color: #3a8308;
+            height: 110px;
+            width: 100%;
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #000;
+            border-radius: 25px;
+            width: 95%;
+            max-width: 1200px;
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 999;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+        }
+
+        .nav-bar.scrolled {
+            min-height: 80px;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            max-height: 60px;
+            width: auto;
+            transition: max-height .3s ease;
+        }
+
+        .nav-bar.scrolled .logo img {
+            max-height: 50px;
+        }
+
+        .logo-text {
+            color: yellow;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: font-size .3s ease;
+            white-space: nowrap;
+        }
+
+        .logo-text:hover {
+            color: #a8e6a3;
+        }
+
+        .nav-bar.scrolled .logo-text {
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: yellow;
+            text-decoration: none;
+            font-size: 0.98rem;
+            transition: color .3s;
+        }
+
+        .nav-links a:hover {
+            color: #a8e6a3;
+        }
+
+        /* ===================== CONTENIDO PRINCIPAL ===================== */
+        main {
+            padding: 20px;
+            margin: 0 auto;
+            max-width: 900px;
+            width: 100%;
+            line-height: 1.4;
+            font-size: 18px;
+            margin-top: 120px;
+            /* espacio por la barra fija */
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            /* evita desbordes por links largos */
+            word-break: break-word;
+        }
+
+        main a {
+            color: red;
+            text-decoration: none;
+            transition: color .3s;
+        }
+
+        main a:hover {
+            color: #3a8308;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        /* ===================== VIDEO RESPONSIVE ===================== */
+        .video-container {
+            text-align: center;
+            margin: 40px 0;
+            padding: 0 10px;
+            /* evita que el iframe quede pegado al borde en pantallas pequeñas */
+            box-sizing: border-box;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            border: 0;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ===================== PIE DE PÁGINA ===================== */
+        .footer-top-green {
+            background-color: #3a8308;
+            height: 20px;
+            width: 100%;
+        }
+
+        .footer-black {
+            background-color: #000;
+            min-height: 95px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+            box-sizing: border-box;
+        }
+
+        .footer-black div {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .footer-black .left {
+            color: yellow;
+            font-size: 16px;
+        }
+
+        .footer-black .right {
+            text-align: right;
+        }
+
+        .footer-black .right a {
+            color: yellow;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .footer-black .right a:hover {
+            color: #a8e6a3;
+        }
+
+        .footer-bottom-green {
+            background-color: #3a8308;
+            height: 25px;
+            width: 100%;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+                gap: 8px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+
+            main {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .video-container {
+                margin: 20px 0;
+                padding: 0 8px;
+            }
+
+            .footer-black {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-black .right {
+                margin-top: 10px;
+                text-align: center;
+            }
+        }
+
+
+
+      /* Celular horizontal */
+@media screen and (max-width:1000px) and (orientation:landscape) {
+
+    /* Ocultar barras superiores */
+    .nav-bar,
+    .green-bar {
+        display: none !important;
+    }
+
+    /* Reducir tamaño del video */
+    .video-box {
+        max-width: 75% !important;
+    }
+
+}
+
+        /* ===================== PITÁGORA: contenido traído del PDF ===================== */
+        /* Colores tomados de la presentación: fondo #0b050c, dorado #ffc73d, crema #faf0e6, acento #f20a59 */
+
+        /* --- Tu entrada al protocolo (sobre fondo blanco) --- */
+        .ptg-intro {
+            font-size: 1.15em;
+            margin: 10px 0 18px;
+        }
+
+        .ptg-activos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin: 0 0 18px;
+        }
+
+        .ptg-activo {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 16px;
+            padding: 18px 20px;
+            text-align: center;
+        }
+
+        .ptg-activo .ptg-valor {
+            color: #3a8308;
+            font-size: 1.6em;
+            white-space: nowrap;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .ptg-activo span {
+            display: block;
+            font-size: .92em;
+            line-height: 1.35;
+            word-break: normal; /* no partir palabras como "PancakeSwap" */
+            overflow-wrap: normal;
+        }
+
+        .ptg-boton {
+            display: inline-block;
+            background-color: #000;
+            color: yellow !important;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 14px 30px;
+            border-radius: 30px;
+            margin: 8px 0 10px;
+            text-align: center;
+            transition: background-color .3s, transform .2s;
+        }
+
+        .ptg-boton:hover {
+            background-color: #3a8308;
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+        /* --- Bloque oscuro con todo el contenido de la presentación --- */
+        .ptg {
+            background-color: #0b050c;
+            color: #faf0e6;
+            border-radius: 18px;
+            padding: 28px 22px 36px;
+            margin: 10px 0 0;
+            font-size: .95em;
+            line-height: 1.5;
+        }
+
+        .ptg a {
+            color: #ffc73d;
+        }
+
+        .ptg a:hover {
+            color: #fff;
+        }
+
+        .ptg-cabecera {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(200px, 42%);
+            gap: 24px;
+            align-items: center;
+            padding-bottom: 26px;
+        }
+
+        .ptg-logo {
+            width: 200px;
+            max-width: 70%;
+            height: auto;
+            margin-bottom: 14px;
+        }
+
+        .ptg-etiqueta {
+            color: #ffc73d;
+            font-size: .85em;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin: 0 0 6px;
+        }
+
+        .ptg h3 {
+            color: #ffc73d;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+
+        .ptg-leyenda {
+            font-size: 1.7em;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+
+        .ptg-leyenda .ptg-destacado {
+            color: #ffc73d;
+            display: block;
+        }
+
+        .ptg h4 {
+            color: #ffc73d;
+            font-size: 1.15em;
+            margin: 0 0 8px;
+        }
+
+        .ptg-cabecera p {
+            margin: 4px 0;
+            color: #ded1cc;
+        }
+
+        .ptg-hero {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 199, 61, .35);
+        }
+
+        /* Cada lámina = un bloque: texto a la izquierda, ilustración a la derecha */
+        .ptg-bloque {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(190px, 300px);
+            gap: 28px;
+            align-items: center;
+            padding: 34px 0;
+            border-top: 1px solid rgba(255, 199, 61, .35);
+        }
+
+        .ptg-texto {
+            min-width: 0; /* deja que la columna se encoja en móvil; la tabla hace scroll dentro de su caja */
+        }
+
+        .ptg-texto p {
+            margin: 8px 0;
+        }
+
+        .ptg-imagen {
+            min-width: 0;
+        }
+
+        .ptg-imagen img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 199, 61, .25);
+        }
+
+        .ptg-ampliar {
+            display: block;
+            cursor: zoom-in;
+        }
+
+        /* Bloques cuyo gráfico necesita ancho (gráfico, lámina de tabla): texto arriba, gráfico abajo */
+        .ptg-bloque.ptg-ancho {
+            grid-template-columns: 1fr;
+        }
+
+        .ptg-ancho .ptg-imagen {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Lista de fórmulas (interés compuesto), igual que la leyenda del gráfico del PDF */
+        .ptg-formulas {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+
+        .ptg-formulas li {
+            background: #160a10;
+            border-left: 3px solid #ffc73d;
+            border-radius: 0 8px 8px 0;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+        }
+
+        .ptg-formulas strong {
+            color: #ffc73d;
+        }
+
+        .ptg-corto {
+            display: none;
+        }
+
+        .ptg-imagen figcaption {
+            font-size: .78em;
+            color: #ded1cc;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .ptg-pregunta {
+            color: #ffc73d;
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-top: 14px;
+        }
+
+        /* Listas (tus objetivos) */
+        .ptg-lista {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .ptg-lista li {
+            padding: 6px 0 6px 28px;
+            position: relative;
+        }
+
+        .ptg-lista li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 13px;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #ffc73d;
+            transform: rotate(45deg);
+        }
+
+        /* Tarjetas de cifras */
+        .ptg-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .ptg-tarjeta {
+            background: #160a10;
+            border: 1px solid rgba(255, 199, 61, .3);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .ptg-valor {
+            display: block;
+            color: #ffc73d;
+            font-size: 1.6em;
+            font-weight: bold;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .ptg-etq {
+            display: block;
+            color: #ffc73d;
+            font-size: .82em;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .ptg-tarjeta p {
+            margin: 8px 0 0;
+            font-size: .95em;
+            color: #faf0e6;
+        }
+
+        /* Notas y advertencias al pie de cada lámina */
+        .ptg-nota {
+            border-left: 4px solid #f20a59;
+            background: #13050d;
+            color: #ded1cc;
+            font-size: .88em;
+            padding: 8px 12px;
+            margin: 12px 0 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Pasos numerados */
+        .ptg-pasos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .ptg-paso {
+            background: #160a10;
+            border: 1px solid rgba(255, 199, 61, .3);
+            border-radius: 12px;
+            padding: 14px;
+            counter-increment: ptg-paso;
+        }
+
+        .ptg-paso::before {
+            content: counter(ptg-paso, decimal-leading-zero);
+            display: inline-block;
+            color: #f20a59;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .ptg-pasos {
+            counter-reset: ptg-paso;
+        }
+
+        /* Tabla de proyección */
+        .ptg-tabla-wrap {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .ptg-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        .ptg-tabla th,
+        .ptg-tabla td {
+            border: 1px solid rgba(255, 199, 61, .35);
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .ptg-tabla th {
+            background: #1c080a;
+            color: #ffc73d;
+        }
+
+        .ptg-tabla th.ptg-grupo {
+            font-size: 1.05em;
+            letter-spacing: .08em;
+        }
+
+        .ptg-tabla td:first-child,
+        .ptg-tabla td:nth-child(3) {
+            color: #ffc73d;
+            font-weight: bold;
+        }
+
+        /* Video de la matriz (MP4 incrustado en el PDF) */
+        .ptg-video {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 199, 61, .35);
+            background: #000;
+        }
+
+        /* Galería con las 22 láminas */
+        .ptg-galeria-wrap {
+            border-top: 1px solid rgba(255, 199, 61, .35);
+            padding-top: 26px;
+            margin-top: 10px;
+        }
+
+        .ptg-galeria-wrap summary {
+            cursor: pointer;
+            color: #ffc73d;
+            font-weight: bold;
+            font-size: 1.1em;
+            list-style: none;
+        }
+
+        .ptg-galeria-wrap summary::before {
+            content: "▸ ";
+        }
+
+        .ptg-galeria-wrap[open] summary::before {
+            content: "▾ ";
+        }
+
+        .ptg-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 18px 0 6px;
+        }
+
+        .ptg-galeria a {
+            display: block;
+            background: #160a10;
+            border: 1px solid rgba(255, 199, 61, .3);
+            border-radius: 10px;
+            padding: 8px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .ptg-galeria a:hover {
+            transform: translateY(-3px);
+            border-color: #ffc73d;
+        }
+
+        .ptg-galeria img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .ptg-galeria span {
+            display: block;
+            font-size: .8em;
+            color: #faf0e6;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        /* Ventana de lámina en grande */
+        .ptg-lightbox {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            max-width: 96vw;
+            max-height: 96vh;
+            overflow: visible;
+        }
+
+        .ptg-lightbox::backdrop {
+            background: rgba(0, 0, 0, .88);
+        }
+
+        .ptg-lightbox img {
+            max-width: 96vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 199, 61, .5);
+        }
+
+        .ptg-lightbox button {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 0;
+            background: #ffc73d;
+            color: #000;
+            font-size: 1.3em;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* En móvil la imagen ampliada se muestra a tamaño real (o hasta el alto de la pantalla)
+           y se puede desplazar con el dedo dentro de la ventana; el botón de cerrar queda fijo */
+        @media (max-width: 768px) {
+            .ptg-lightbox {
+                max-height: 92vh;
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .ptg-lightbox img {
+                max-width: none;
+                max-height: 92vh;
+            }
+
+            .ptg-lightbox button {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        .ptg-cierre {
+            text-align: center;
+            padding: 10px 0 0;
+        }
+
+        .ptg-cierre .ptg-boton {
+            background-color: #ffc73d;
+            color: #000 !important;
+        }
+
+        .ptg-cierre .ptg-boton:hover {
+            background-color: #fff;
+            color: #000 !important;
+        }
+
+        @media (max-width: 768px) {
+            .ptg {
+                padding: 22px 14px 26px;
+            }
+
+            .ptg-cabecera,
+            .ptg-bloque {
+                grid-template-columns: 1fr;
+            }
+
+            .ptg-cabecera {
+                text-align: center;
+            }
+
+            .ptg-logo {
+                margin: 0 auto 14px;
+            }
+
+            .ptg-hero,
+            .ptg-video {
+                margin: 0 auto;
+            }
+
+            .ptg-bloque {
+                padding: 28px 0;
+            }
+
+            .ptg-imagen img {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            /* El gráfico y las láminas con datos legibles van a todo el ancho */
+            .ptg-ampliar img {
+                max-width: 100%;
+            }
+
+            /* Tabla compacta para que quepa en la pantalla sin desplazarse */
+            .ptg-tabla {
+                min-width: 0;
+                font-size: .82em;
+            }
+
+            .ptg-tabla th,
+            .ptg-tabla td {
+                padding: 6px 5px;
+                white-space: nowrap;
+            }
+
+            .ptg-largo {
+                display: none;
+            }
+
+            .ptg-corto {
+                display: inline;
+            }
+        }
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+      <!-- ===================== ENCABEZADO ===================== -->
+  <div class="top-bar">
+    <div class="green-bar"></div>
+    <div class="nav-bar">
+      <div class="logo-container">
+
+        <a href="" target="_blank" class="logo">
+          <img src="imagenes/Pets_Concilium.png" alt="Logo Concilium">
+        </a>
+
+
+
+        <a href="" target="_blank" class="logo-text">Criptovision Marketing Global Ecom</a>
+
+      </div>
+      <div class="nav-links">
+        
+        <a href="pitagora.html" target="_blank">Pitágora</a>
+        <a href="academia.html" target="_blank">Academia</a>
+        <a href="renuncia.html" target="_blank">Renuncia</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+
+    <main>
+
+        <h1>Pitagora, la matematica de construir tu futuro.</h1>
+            
+            
+             <div style="margin-top:10px; margin-bottom:60px;">
+                <h3>🔹 Matematica, Estrategia y Tecnologia Blockchain.</h3>
+                </div>
+
+
+
+                
+                                 <!-- ===================== COMIENZA VIDEO RESPONSIVE ===================== -->
+
+
+     <div class="video-box"
+     data-video="E25te66ghNw"         
+     style="position:relative;max-width:800px;margin:auto;cursor:pointer;"
+     onclick="loadVideo(this)">
+
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+
+    <!-- Miniatura -->
+    <img src="https://img.youtube.com/vi/E25te66ghNw/hqdefault.jpg"    
+         style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+
+    <!-- Botón Play -->
+    <div class="play-button"></div>
+
+  </div>
+
+</div>
+
+
+
+<style>
+.play-button {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:80px;
+  height:80px;
+  background:rgba(0,0,0,0.6);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:videopulse 1.5s infinite;
+}
+
+.play-button::before {
+  content:'';
+  width:0;
+  height:0;
+  border-left:25px solid white;
+  border-top:15px solid transparent;
+  border-bottom:15px solid transparent;
+}
+
+@keyframes videopulse {
+  0% { transform:translate(-50%,-50%) scale(1); }
+  50% { transform:translate(-50%,-50%) scale(1.1); }
+  100% { transform:translate(-50%,-50%) scale(1); }
+}
+
+/* Fade-in */
+.fade-in {
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+
+.fade-in.show {
+  opacity:1;
+}
+
+
+</style>
+
+
+
+<script>
+function loadVideo(el) {
+
+  const videoId = el.getAttribute("data-video");
+
+  el.innerHTML = `
+   <div style="position:relative;padding-bottom:56.25%;height:0;">
+
+  <iframe
+    class="ytvideo fade-in"
+    src="https://www.youtube.com/embed/${videoId}?controls=1&rel=0&playsinline=1"
+    style="position:absolute;top:0;left:0;width:100%;height:100%;"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+</div>
+  `;
+
+  setTimeout(() => {
+    el.querySelector(".ytvideo").classList.add("show");
+  }, 100);
+}
+</script>
+
+
+
+         <!-- ===================== FIN DEL VIDEO RESPONSIVE ===================== -->
+
+
+
+
+                <!---------  COMIENZA LINEA  --------->
+
+                <hr style="margin-top:60px; margin-bottom:60px;">
+
+                <!---------  TERMINA LINEA  --------->
+
+                
+                <h3 id="ptg-entrada-titulo">Tu entrada al Protocolo.</h3>
+                
+        
+        
+    
+
+
+                <!-- ===================== COMIENZA PITÁGORA (contenido del PDF PITAGORA_V12_FINAL.pdf) ===================== -->
+
+                <!-- Lámina 6: TU ENTRADA AL PROTOCOLO -->
+                <section class="ptg-entrada" aria-labelledby="ptg-entrada-titulo">
+                    <p class="ptg-intro">Tres activos de entrada. Una unidad de cuenta: ASM.</p>
+
+                    <div class="ptg-activos">
+                        <div class="ptg-activo">
+                            <strong class="ptg-valor">20 USDT</strong>
+                            <span>Mínimo; conversión a ASM en PancakeSwap.</span>
+                        </div>
+                        <div class="ptg-activo">
+                            <strong class="ptg-valor">20 USDC</strong>
+                            <span>Mínimo; conversión a ASM en PancakeSwap.</span>
+                        </div>
+                        <div class="ptg-activo">
+                            <strong class="ptg-valor">10 ASM</strong>
+                            <span>Mínimo directo, sin conversión.</span>
+                        </div>
+                    </div>
+
+                    <p class="ptg-nota">Máximo activo: 3.000 ASM reconocidos; el exceso vuelve a la wallet. Límite ajustable.</p>
+
+                    <!-- 👉 Pega aquí tu enlace de registro al protocolo (o conéctalo a sistema/CONFIG.js como los enlaces de Telegram/Whatsapp) -->
+                    <a class="ptg-boton" href="#" target="_blank" rel="noopener noreferrer">Entrar al protocolo</a>
+                </section>
+
+                <!-- Todo el contenido de la presentación, en el orden de sus láminas -->
+                <section class="ptg" aria-label="Conoce Pitágora">
+
+                    <!-- Lámina 5: DESCUBRE PITÁGORA (portada) -->
+                    <div class="ptg-cabecera">
+                        <div>
+                            <img class="ptg-logo" src="imagenes/pitagora/logo-pitagora.png" alt="Logo Pitágora" width="627" height="153">
+                            <p class="ptg-etiqueta">Descubre Pitágora</p>
+                            <p class="ptg-leyenda">Ha llegado<span class="ptg-destacado">Pitágora</span></p>
+                            <p>La matemática de construir tu futuro.</p>
+                            <p>Matemática, estrategia y tecnología blockchain.</p>
+                        </div>
+                        <img class="ptg-hero" src="imagenes/pitagora/hero-pitagora.jpg" alt="Ilustración 3D del triángulo dorado de Pitágora sobre un podio luminoso" width="822" height="546">
+                    </div>
+
+                    <!-- Lámina 1: REFLEXIÓN INICIAL -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Reflexión inicial</p>
+                            <h3>Si dentro de cinco años tu situación económica sigue siendo la misma que hoy… ¿Estarías conforme?</h3>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/reflexion-inicial.jpg" alt="Hombre pensativo mirando una ciudad de noche desde una ventana" loading="lazy" width="305" height="273">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 2: EL VALOR DEL TIEMPO -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">El valor del tiempo</p>
+                            <h3>Trabajamos para ganar dinero. Pero, ¿cuánto tiempo dedicamos a construir nuestro patrimonio?</h3>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/valor-del-tiempo.jpg" alt="Reloj de arena dorado en 3D" loading="lazy" width="305" height="273">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 3: TUS OBJETIVOS -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Tus objetivos</p>
+                            <ul class="ptg-lista">
+                                <li>Construir capital.</li>
+                                <li>Complementar tus ingresos.</li>
+                                <li>Preparar tu jubilación.</li>
+                                <li>Desarrollar una actividad propia.</li>
+                            </ul>
+                            <p class="ptg-pregunta">¿Cuál es tu objetivo?</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/tus-objetivos.jpg" alt="Excursionista en la cima de una montaña al amanecer" loading="lazy" width="305" height="264">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 4: NUESTRA FILOSOFÍA -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Nuestra filosofía</p>
+                            <h3>El futuro no se improvisa.</h3>
+                            <p>Se construye con conocimiento, tiempo, disciplina y estrategia.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/nuestra-filosofia.jpg" alt="Espiral áurea dorada y barras de crecimiento" loading="lazy" width="271" height="252">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 7: CADA DEPÓSITO TIENE UN PROPÓSITO -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Cada depósito tiene un propósito</p>
+                            <h3>Cada depósito tiene un propósito</h3>
+                            <p>Ejemplo de entrada: 100 ASM.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">95 ASM</strong>
+                                    <p>Capital reconocido: 95 % del depósito.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">5 ASM</strong>
+                                    <p>Fondo de seguro: 5 % del depósito.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">0,475 ASM</strong>
+                                    <p>Producción diaria teórica: 0,5 % sobre 95 ASM.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">En USDT/USDC, la conversión depende del precio y del deslizamiento.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/cada-deposito.jpg" alt="Moneda ASM dorada en 3D sobre una plataforma" loading="lazy" width="226" height="255">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 8: UNA POSICIÓN, UNA ESTRATEGIA -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Una posición, una estrategia</p>
+                            <h3>Una posición. Una estrategia.</h3>
+                            <p>Cada depósito abre un lote independiente con su propio límite.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">200 %</strong>
+                                    <p>Límite bruto total, capital incluido.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">190 ASM</strong>
+                                    <p>Máximo bruto de un lote de 95 ASM.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">400 días</strong>
+                                    <p>Tiempo teórico sin bonos, 0,475 ASM diarios.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">No hay capitalización automática ni devolución adicional del capital al cierre.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/una-posicion.jpg" alt="Cubo de cristal con el logo de Pitágora y la marca 2x" loading="lazy" width="335" height="244">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 9: TU PRODUCCIÓN, TUS DECISIONES -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Tu producción, tus decisiones</p>
+                            <h3>Tu producción. Tus decisiones.</h3>
+                            <p>Ejemplo con 100 ASM depositados (95 ASM reconocidos).</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">14,25 ASM</strong>
+                                    <p>Producción teórica en 30 días.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">13,5375 ASM</strong>
+                                    <p>Retiro neto con comisión ordinaria del 5 %.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Reinvertir</strong>
+                                    <p>Abrir un nuevo lote con su propio límite.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Los pagos dependen de la liquidez del contrato. Gas en BNB aparte.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/tu-produccion.jpg" alt="Barras crecientes con el rótulo 0,5 % diario" loading="lazy" width="346" height="244">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 10: DEL DEPÓSITO AL LÍMITE DEL LOTE -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Del depósito al límite del lote</p>
+                            <h3>Del depósito al límite del lote.</h3>
+                            <p>Un ejemplo de principio a fin.</p>
+                            <div class="ptg-pasos">
+                                <div class="ptg-paso">
+                                    <strong class="ptg-valor">100 ASM</strong>
+                                    <p>Depósito inicial.</p>
+                                </div>
+                                <div class="ptg-paso">
+                                    <strong class="ptg-valor">95 ASM</strong>
+                                    <p>Capital reconocido después del seguro.</p>
+                                </div>
+                                <div class="ptg-paso">
+                                    <strong class="ptg-valor">190 ASM</strong>
+                                    <p>Límite bruto total, incluyendo capital.</p>
+                                </div>
+                                <div class="ptg-paso">
+                                    <strong class="ptg-valor">180,5 ASM</strong>
+                                    <p>Neto hipotético si todo se retira al 5 %, sin gas.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Sin bonos: 400 días teóricos. No es una garantía de pago; el valor en dólares puede variar.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/del-deposito-al-limite.jpg" alt="Logo de Pitágora junto a una moneda ASM" loading="lazy" width="370" height="232">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 11: INTERÉS COMPUESTO -->
+                    <article class="ptg-bloque ptg-ancho">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Interés compuesto</p>
+                            <h3>El poder del interés compuesto</h3>
+                            <p>Ejemplo idealizado: 100 ASM de base y reinversión mensual al 15 %.</p>
+                            <ul class="ptg-formulas">
+                                <li>Base inicial: <strong>100 ASM</strong></li>
+                                <li>Mes 1: 100 ASM + 15 % = <strong>115 ASM</strong></li>
+                                <li>Mes 2: 115 ASM + 15 % = <strong>132,25 ASM</strong></li>
+                                <li>Mes 3: 132,25 ASM + 15 % = <strong>152,0875 ASM</strong></li>
+                                <li>Mes 4: 152,0875 ASM + 15 % = <strong>174,9006 ASM</strong></li>
+                            </ul>
+                            <h4>Al terminar el mes 4: 174,90 ASM de base teórica.</h4>
+                            <p>En el mes 5 producirían 26,24 ASM: más de un cuarto de la base inicial.</p>
+                            <p class="ptg-nota">Simulación sin comisiones, gas ni límite por lote. Rendimiento no garantizado.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <a class="ptg-ampliar" href="imagenes/pitagora/grafico-interes-compuesto.jpg"><img src="imagenes/pitagora/grafico-interes-compuesto.jpg" alt="Gráfico de barras con el crecimiento de 100 a 174,9006 ASM en cuatro meses" loading="lazy" width="1203" height="468"></a>
+                            <figcaption>Crecimiento de la base mes a mes, con reinversión al 15 %. Pulsa la imagen para verla en grande.</figcaption>
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 12: PROYECCIÓN -->
+                    <article class="ptg-bloque ptg-ancho">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Proyección</p>
+                            <h3>Tabla de proyección</h3>
+                            <p>Base inicial: 100 ASM · Crecimiento compuesto teórico: 15 % mensual.</p>
+                            <div class="ptg-tabla-wrap">
+                                <table class="ptg-tabla">
+                                    <thead>
+                                        <tr>
+                                            <th class="ptg-grupo" colspan="2" scope="colgroup">Meses 1 al 6</th>
+                                            <th class="ptg-grupo" colspan="2" scope="colgroup">Meses 7 al 12</th>
+                                        </tr>
+                                        <tr>
+                                            <th scope="col">Mes</th>
+                                            <th scope="col"><span class="ptg-largo">Capital acumulado</span><span class="ptg-corto">Capital</span></th>
+                                            <th scope="col">Mes</th>
+                                            <th scope="col"><span class="ptg-largo">Capital acumulado</span><span class="ptg-corto">Capital</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>115,00 ASM</td>
+                                            <td>7</td>
+                                            <td>266,00 ASM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>132,25 ASM</td>
+                                            <td>8</td>
+                                            <td>305,90 ASM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>152,09 ASM</td>
+                                            <td>9</td>
+                                            <td>351,79 ASM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>174,90 ASM</td>
+                                            <td>10</td>
+                                            <td>404,56 ASM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>201,14 ASM</td>
+                                            <td>11</td>
+                                            <td>465,24 ASM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>231,31 ASM</td>
+                                            <td>12</td>
+                                            <td>535,03 ASM</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h4>12 meses: 535,03 ASM en el modelo matemático ideal.</h4>
+                            <p>No equivale a la producción real ni al saldo retirable del protocolo.</p>
+                            <p class="ptg-nota">Simulación sin comisiones, seguro, gas ni límite por lote. Resultados sujetos a liquidez y al precio de ASM; capital en riesgo.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <a class="ptg-ampliar" href="imagenes/pitagora/lamina-12.jpg"><img src="imagenes/pitagora/lamina-12.jpg" alt="Lámina de la presentación con la tabla de proyección a 12 meses" loading="lazy" width="1280" height="720"></a>
+                            <figcaption>Tabla de proyección, tal como aparece en la presentación. Pulsa la imagen para verla en grande.</figcaption>
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 13: TRES VÍAS DE AVANCE -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Tres vías de avance</p>
+                            <h3>Tres vías de avance.</h3>
+                            <p>La producción y los bonos comparten el mismo límite del 200 %.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">0,5 %</strong>
+                                    <span class="ptg-etq">Producción</span>
+                                    <p>Producción diaria sobre capital reconocido.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">5 %</strong>
+                                    <span class="ptg-etq">Directo</span>
+                                    <p>Bono directo por depósito de un invitado.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">4 %</strong>
+                                    <span class="ptg-etq">Matching</span>
+                                    <p>Matching sobre rendimiento propio retirado en niveles abiertos.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Los bonos aceleran el 200 %, no amplían el límite. Requieren inversión activa.</p>
+                            <p class="ptg-nota">Base del bono directo: pendiente de confirmación.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/tres-vias.jpg" alt="Pirámide con las tres vías: producción 0,5 %, directo 5 % y matching 4 %" loading="lazy" width="305" height="276">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 14: NUESTRA MATRIZ -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Nuestra matriz</p>
+                            <h3>Nuestra matriz 2 x 12</h3>
+                            <p>Dos posiciones por cuenta, hasta doce niveles.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Nivel 1</strong>
+                                    <p>Se abre con inversión activa.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">+1 nivel</strong>
+                                    <p>Por cada directo activo.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">11 directos</strong>
+                                    <p>Abren los 12 niveles según la regla provisional.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/nuestra-matriz.jpg" alt="Diagrama de la matriz 2 x 12 con doce niveles" loading="lazy" width="306" height="274">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 15: VIDEO EDUCATIVO (MP4 incrustado en el PDF) -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Video educativo</p>
+                            <h3>Así se llena nuestra matriz</h3>
+                            <p>De izquierda a derecha, línea por línea.</p>
+                            <p>Una explicación visual del posicionamiento y el desbordamiento de la red.</p>
+                            <p>42 segundos · Video MP4</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <video class="ptg-video" controls playsinline preload="metadata" poster="imagenes/pitagora/video-matriz-poster.jpg" width="714" height="698">
+                                <source src="videos/Matriz_Pitagora.mp4" type="video/mp4">
+                                Tu navegador no reproduce este video. <a href="videos/Matriz_Pitagora.mp4">Descárgalo aquí</a>.
+                            </video>
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 16: CADA LOTE TIENE SU CICLO -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Cada lote tiene su ciclo</p>
+                            <h3>Cada lote tiene su ciclo</h3>
+                            <p>La producción y los bonos se asignan a los lotes activos.</p>
+                            <div class="ptg-pasos">
+                                <div class="ptg-paso">
+                                    <h4>Primero</h4>
+                                    <p>Se acredita al lote más antiguo.</p>
+                                </div>
+                                <div class="ptg-paso">
+                                    <h4>Después</h4>
+                                    <p>El excedente pasa al siguiente lote activo.</p>
+                                </div>
+                                <div class="ptg-paso">
+                                    <h4>Al 200 %</h4>
+                                    <p>El lote se cierra, lo que no cabe en ningún lote activo se pierde.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">La reinversión crea un lote nuevo.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/cada-lote.jpg" alt="Pantallas apiladas con el logo de Pitágora y el 200 %" loading="lazy" width="306" height="272">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 17: RETIROS: REGLAS CLARAS -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Retiros: reglas claras</p>
+                            <h3>Retiros: reglas claras</h3>
+                            <p>Conoce los costos de cada operación.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">2 ASM</strong>
+                                    <p>Retiro mínimo publicado.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">5 %</strong>
+                                    <p>Comisión ordinaria.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">+5 %</strong>
+                                    <p>Al seguro antes de 30 días desde el último retiro; primer retiro exento.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">2.000 ASM</strong>
+                                    <p>Tope en ventana móvil de 30 días.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Los retiros dependen del saldo del contrato. Gas en BNB aparte.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/retiros-reglas.jpg" alt="Reloj de arena con el rótulo 30 días" loading="lazy" width="305" height="272">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 18: PLANIFICA TUS RETIROS -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Planifica tus retiros</p>
+                            <h3>Planifica tus retiros</h3>
+                            <p>Ejemplo: retiro bruto de 100 ASM.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">95 ASM</strong>
+                                    <p>Primer retiro o después de al menos 30 días.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">90 ASM</strong>
+                                    <p>Retiro antes de 30 días desde el último: 10 % total.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">BNB</strong>
+                                    <p>Gas por separado.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">La ventana es móvil, no un mes calendario.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/planifica-retiros.jpg" alt="Calendario y moneda ASM en 3D" loading="lazy" width="306" height="278">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 19: BACK INVESTMENT -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Reinversión y respaldo</p>
+                            <h3>Back Investment</h3>
+                            <p>Reinvertir y construir respaldo.</p>
+                            <h4>¿Cómo se forma el fondo?</h4>
+                            <p>5 % de cada depósito + 5 % adicional por retiro anticipado.<br>Wallet separada, gestionada por ASCENSUM.</p>
+                            <h4>¿Cómo se busca fortalecerlo?</h4>
+                            <p>Trading de activos seleccionados y minería directa de ASM; comisiones futuras previstas.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <span class="ptg-etq">Reinversión de 100 ASM</span>
+                                    <strong class="ptg-valor">90,25 ASM</strong>
+                                    <p>reconocidos con comisión ordinaria</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <span class="ptg-etq">Reinversión de 100 ASM</span>
+                                    <strong class="ptg-valor">85,5 ASM</strong>
+                                    <p>si aplica retiro anticipado</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">El fondo busca compensar el capital reconocido no recuperado, según los recursos disponibles. Ejemplo sin gas. Límite por lote: 200 %. El fondo no garantiza recuperar el capital.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <a class="ptg-ampliar" href="imagenes/pitagora/respaldo-back-investment.jpg"><img src="imagenes/pitagora/respaldo-back-investment.jpg" alt="Logo de Pitágora con un escudo dorado de verificación" loading="lazy" width="1440" height="921"></a>
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 20: TRANSPARENCIA QUE SE PUEDA COMPROBAR -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Transparencia que se pueda comprobar</p>
+                            <h3>Transparencia que se pueda comprobar</h3>
+                            <p>Nuestra visión incluye información verificable para la comunidad.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Reserva</strong>
+                                    <p>Dirección, saldo y custodia del fondo.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Producción</strong>
+                                    <p>Resultados efectivos y cobertura de obligaciones.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Contrato</strong>
+                                    <p>Código, liquidez y permisos de administración.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Existencia, suficiencia y condiciones vinculantes del respaldo requieren verificación.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/transparencia.jpg" alt="Lista de verificación con lupa" loading="lazy" width="305" height="273">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 21: UNA CUENTA, NUEVAS POSIBILIDADES -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Una cuenta, nuevas posibilidades</p>
+                            <h3>Una cuenta, nuevas posibilidades</h3>
+                            <p>Funciones previstas para la evolución del protocolo.</p>
+                            <div class="ptg-tarjetas">
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Transferir</strong>
+                                    <p>Mover cuenta completa a otra wallet.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Marketplace</strong>
+                                    <p>Vender posición, red y saldos; comisión pendiente.</p>
+                                </div>
+                                <div class="ptg-tarjeta">
+                                    <strong class="ptg-valor">Gestión</strong>
+                                    <p>Manager puede ajustar límites, bloquear retiros o bonos y activar modo reducido irreversible.</p>
+                                </div>
+                            </div>
+                            <p class="ptg-nota">Las cuentas bloqueadas no podrán transferirse ni venderse. Condiciones pendientes.</p>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/nuevas-posibilidades.jpg" alt="Portátil con el logo de Pitágora y las funciones de la cuenta" loading="lazy" width="305" height="263">
+                        </figure>
+                    </article>
+
+                    <!-- Lámina 22: CONOCE PITÁGORA -->
+                    <article class="ptg-bloque">
+                        <div class="ptg-texto">
+                            <p class="ptg-etiqueta">Conoce Pitágora</p>
+                            <h3>El futuro se construye con decisiones.</h3>
+                            <p>Descubre nuestras reglas, conoce el simulador y participa en las presentaciones de la comunidad. Evalúa los números y los riesgos antes de decidir.</p>
+                            <p class="ptg-pregunta">PITÁGORA: la matemática de construir tu futuro.</p>
+                            <div class="ptg-cierre">
+                                <!-- 👉 Mismo enlace de registro que en "Tu entrada al Protocolo" -->
+                                <a class="ptg-boton" href="#" target="_blank" rel="noopener noreferrer">Entrar al protocolo</a>
+                            </div>
+                        </div>
+                        <figure class="ptg-imagen">
+                            <img src="imagenes/pitagora/conoce-pitagora.jpg" alt="Hombre mirando un camino luminoso hacia una ciudad futurista" loading="lazy" width="305" height="284">
+                        </figure>
+                    </article>
+
+                    <!-- Galería: las 22 láminas tal cual vienen en el PDF (pulsa para ver en grande) -->
+                    <details class="ptg-galeria-wrap" id="presentacion">
+                        <summary>Ver la presentación completa (22 láminas)</summary>
+                        <div class="ptg-galeria">
+                            <a href="imagenes/pitagora/lamina-01.jpg"><img src="imagenes/pitagora/lamina-01.jpg" alt="Lámina 1: Reflexión inicial" loading="lazy" width="761" height="334"><span>01 · Reflexión inicial</span></a>
+                            <a href="imagenes/pitagora/lamina-02.jpg"><img src="imagenes/pitagora/lamina-02.jpg" alt="Lámina 2: El valor del tiempo" loading="lazy" width="761" height="334"><span>02 · El valor del tiempo</span></a>
+                            <a href="imagenes/pitagora/lamina-03.jpg"><img src="imagenes/pitagora/lamina-03.jpg" alt="Lámina 3: Tus objetivos" loading="lazy" width="761" height="321"><span>03 · Tus objetivos</span></a>
+                            <a href="imagenes/pitagora/lamina-04.jpg"><img src="imagenes/pitagora/lamina-04.jpg" alt="Lámina 4: Nuestra filosofía" loading="lazy" width="761" height="321"><span>04 · Nuestra filosofía</span></a>
+                            <a href="imagenes/pitagora/lamina-05.jpg"><img src="imagenes/pitagora/lamina-05.jpg" alt="Lámina 5: Descubre Pitágora" loading="lazy" width="1280" height="720"><span>05 · Descubre Pitágora</span></a>
+                            <a href="imagenes/pitagora/lamina-06.jpg"><img src="imagenes/pitagora/lamina-06.jpg" alt="Lámina 6: Tu entrada al protocolo" loading="lazy" width="765" height="335"><span>06 · Tu entrada al protocolo</span></a>
+                            <a href="imagenes/pitagora/lamina-07.jpg"><img src="imagenes/pitagora/lamina-07.jpg" alt="Lámina 7: Cada depósito tiene un propósito" loading="lazy" width="761" height="335"><span>07 · Cada depósito tiene un propósito</span></a>
+                            <a href="imagenes/pitagora/lamina-08.jpg"><img src="imagenes/pitagora/lamina-08.jpg" alt="Lámina 8: Una posición, una estrategia" loading="lazy" width="765" height="332"><span>08 · Una posición, una estrategia</span></a>
+                            <a href="imagenes/pitagora/lamina-09.jpg"><img src="imagenes/pitagora/lamina-09.jpg" alt="Lámina 9: Tu producción, tus decisiones" loading="lazy" width="761" height="332"><span>09 · Tu producción, tus decisiones</span></a>
+                            <a href="imagenes/pitagora/lamina-10.jpg"><img src="imagenes/pitagora/lamina-10.jpg" alt="Lámina 10: Del depósito al límite del lote" loading="lazy" width="765" height="337"><span>10 · Del depósito al límite del lote</span></a>
+                            <a href="imagenes/pitagora/lamina-11.jpg"><img src="imagenes/pitagora/lamina-11.jpg" alt="Lámina 11: Interés compuesto" loading="lazy" width="1280" height="720"><span>11 · Interés compuesto</span></a>
+                            <a href="imagenes/pitagora/lamina-12.jpg"><img src="imagenes/pitagora/lamina-12.jpg" alt="Lámina 12: Proyección" loading="lazy" width="1280" height="720"><span>12 · Proyección</span></a>
+                            <a href="imagenes/pitagora/lamina-13.jpg"><img src="imagenes/pitagora/lamina-13.jpg" alt="Lámina 13: Tres vías de avance" loading="lazy" width="761" height="337"><span>13 · Tres vías de avance</span></a>
+                            <a href="imagenes/pitagora/lamina-14.jpg"><img src="imagenes/pitagora/lamina-14.jpg" alt="Lámina 14: Nuestra matriz" loading="lazy" width="763" height="333"><span>14 · Nuestra matriz</span></a>
+                            <a href="imagenes/pitagora/lamina-15.jpg"><img src="imagenes/pitagora/lamina-15.jpg" alt="Lámina 15: Video educativo" loading="lazy" width="1280" height="720"><span>15 · Video educativo</span></a>
+                            <a href="imagenes/pitagora/lamina-16.jpg"><img src="imagenes/pitagora/lamina-16.jpg" alt="Lámina 16: Cada lote tiene su ciclo" loading="lazy" width="763" height="331"><span>16 · Cada lote tiene su ciclo</span></a>
+                            <a href="imagenes/pitagora/lamina-17.jpg"><img src="imagenes/pitagora/lamina-17.jpg" alt="Lámina 17: Retiros, reglas claras" loading="lazy" width="761" height="331"><span>17 · Retiros: reglas claras</span></a>
+                            <a href="imagenes/pitagora/lamina-18.jpg"><img src="imagenes/pitagora/lamina-18.jpg" alt="Lámina 18: Planifica tus retiros" loading="lazy" width="763" height="339"><span>18 · Planifica tus retiros</span></a>
+                            <a href="imagenes/pitagora/lamina-19.jpg"><img src="imagenes/pitagora/lamina-19.jpg" alt="Lámina 19: Reinversión y respaldo" loading="lazy" width="1280" height="720"><span>19 · Reinversión y respaldo</span></a>
+                            <a href="imagenes/pitagora/lamina-20.jpg"><img src="imagenes/pitagora/lamina-20.jpg" alt="Lámina 20: Transparencia que se pueda comprobar" loading="lazy" width="761" height="334"><span>20 · Transparencia que se pueda comprobar</span></a>
+                            <a href="imagenes/pitagora/lamina-21.jpg"><img src="imagenes/pitagora/lamina-21.jpg" alt="Lámina 21: Una cuenta, nuevas posibilidades" loading="lazy" width="762" height="320"><span>21 · Una cuenta, nuevas posibilidades</span></a>
+                            <a href="imagenes/pitagora/lamina-22.jpg"><img src="imagenes/pitagora/lamina-22.jpg" alt="Lámina 22: Conoce Pitágora" loading="lazy" width="761" height="347"><span>22 · Conoce Pitágora</span></a>
+                        </div>
+                    </details>
+                </section>
+
+                <!-- Ventana que muestra una lámina en grande al pulsarla en la galería -->
+                <dialog class="ptg-lightbox" id="ptg-lightbox" aria-label="Lámina ampliada">
+                    <img alt="">
+                    <button type="button" aria-label="Cerrar">✕</button>
+                </dialog>
+
+                <!-- ===================== TERMINA PITÁGORA ===================== -->
+
+
+
+
+    </main>
+
+    
+
+    <!-- PIE DE PÁGINA -->
+    <section>
+        <div class="footer-top-green"></div>
+        <div class="footer-black">
+            <div class="left">© Copyright 2026 - All Rights Reserved - Criptovision Marketing Global Ecom</div>
+            <div class="right">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="asm-link-telegram">Telegram</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="asm-link-whatsapp">Whatsapp</a>
+                
+            </div>
+        </div>
+        <div class="footer-bottom-green"></div>
+    </section>
+
+    <!-- JS SCROLL EFECTO -->
+    <script>
+        window.addEventListener("scroll", function() {
+      const nav = document.querySelector(".nav-bar");
+      if (window.scrollY > 50) nav.classList.add("scrolled");
+      else nav.classList.remove("scrolled");
+    });
+    </script>
+
+    <!-- FUEGOS ARTIFICIALES (sin causar overflow) -->
+    
+
+    <script>
+        const fwColors = ['gold', 'white', '#ffd700', '#ffa500'];
+    function createFirework() {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.4;
+      const particleCount = 30 + Math.floor(Math.random() * 40);
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.classList.add('firework-star');
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+        p.style.backgroundColor = color;
+        p.style.boxShadow = `0 0 15px ${color}, 0 0 30px ${color}`;
+        document.body.appendChild(p);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = 120 + Math.random() * 100;
+        const duration = 1500 + Math.random() * 1200;
+
+        setTimeout(() => {
+          p.style.transition = `transform ${duration}ms ease-out, opacity ${duration}ms ease-out`;
+          const dx = radius * Math.cos(angle);
+          const dy = radius * Math.sin(angle);
+          p.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
+          p.style.opacity = 0;
+        }, 50);
+
+        setTimeout(() => p.remove(), duration + 120);
+      }
+    }
+    setInterval(createFirework, 10000 + Math.random() * 6000);
+    </script>
+
+    <!-- GALERÍA DE PITÁGORA: abrir lámina en grande y cerrar -->
+    <script>
+    const ptgLightbox = document.getElementById("ptg-lightbox");
+    const ptgLightboxImg = ptgLightbox.querySelector("img");
+    const ptgLightboxBtn = ptgLightbox.querySelector("button");
+
+    document.querySelectorAll(".ptg-galeria a, a.ptg-ampliar").forEach(enlace => {
+      enlace.addEventListener("click", e => {
+        e.preventDefault();
+        const mini = enlace.querySelector("img");
+        ptgLightboxImg.src = enlace.getAttribute("href");
+        ptgLightboxImg.alt = mini.alt;
+        ptgLightbox.showModal();
+      });
+    });
+
+    ptgLightboxBtn.addEventListener("click", () => ptgLightbox.close());
+    ptgLightbox.addEventListener("click", e => {
+      if (e.target === ptgLightbox) ptgLightbox.close();
+    });
+    </script>
+
+
+
+
+    <script src="sistema/CONFIG.js"></script>
+    <script src="sistema/02-ENLACES.js"></script>
+    <script src="sistema/04-FUEGOS.js"></script>
+
+
+</body>
+
+</html>
